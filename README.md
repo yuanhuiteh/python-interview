@@ -21,35 +21,42 @@ Small Streamlit chat UI that sends messages to a local backend API at `http://lo
 
 This app was checked in this folder with Python `3.14.3`.
 
-## Quick start with the existing `.venv`
+## Setup and Run Instructions
 
-The `.venv` in this folder works with `python -m ...`, but the direct wrapper scripts like `.venv/bin/streamlit` are stale because the project was moved to a new path.
+1. **Clone the repository and navigate into the directory**:
+   ```bash
+   git clone https://github.com/yuanhuiteh/python-interview.git
+   cd python-interview
+   ```
 
-Run:
+2. **Create and activate a virtual environment**:
+   - **Mac/Linux**:
+     ```bash
+     python3 -m venv .venv
+     source .venv/bin/activate
+     ```
+   - **Windows**:
+     ```bash
+     python -m venv .venv
+     .venv\Scripts\activate
+     ```
 
-```bash
-cd "/Users/acechoong/Desktop/TEH/Pyhton Web"
-./.venv/bin/python -m streamlit run app.py
-```
+3. **Install the dependencies**:
+   ```bash
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
-Then open:
+4. **Run the Streamlit application**: 
+   ```bash
+   streamlit run app.py
+   ```
 
-```text
-http://localhost:8501
-```
-
-## Clean setup from scratch
-
-If you want a fresh environment, run:
-
-```bash
-cd "/Users/acechoong/Desktop/TEH/Pyhton Web"
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
+5. **Open in browser**:
+   Streamlit should automatically open your default browser. If not, navigate to:
+   ```text
+   http://localhost:8501
+   ```
 
 ## Backend requirement
 
@@ -81,12 +88,13 @@ If the backend is not running, the UI will show an API error message in the chat
 
 ## Troubleshooting
 
-### `./.venv/bin/streamlit` fails
+### `streamlit: command not found` fails
 
-Use this instead:
+Make sure you have activated your virtual environment and installed the requirements.
+If it still fails, you can try running it through python directly:
 
 ```bash
-./.venv/bin/python -m streamlit run app.py
+python -m streamlit run app.py
 ```
 
 ### Port `8501` is already in use
@@ -94,7 +102,7 @@ Use this instead:
 Run Streamlit on another port:
 
 ```bash
-./.venv/bin/python -m streamlit run app.py --server.port 8502
+streamlit run app.py --server.port 8502
 ```
 
 ### API call fails
